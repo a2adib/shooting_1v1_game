@@ -1,0 +1,828 @@
+[
+    {
+        "label": "runpy",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "runpy",
+        "description": "runpy",
+        "detail": "runpy",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "site",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "site",
+        "description": "site",
+        "detail": "site",
+        "documentation": {}
+    },
+    {
+        "label": "sys",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sys",
+        "description": "sys",
+        "detail": "sys",
+        "documentation": {}
+    },
+    {
+        "label": "pygame",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pygame",
+        "description": "pygame",
+        "detail": "pygame",
+        "documentation": {}
+    },
+    {
+        "label": "math",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "math",
+        "description": "math",
+        "detail": "math",
+        "documentation": {}
+    },
+    {
+        "label": "Enum",
+        "importPath": "enum",
+        "description": "enum",
+        "isExtraImport": true,
+        "detail": "enum",
+        "documentation": {}
+    },
+    {
+        "label": "turtle",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "turtle",
+        "description": "turtle",
+        "detail": "turtle",
+        "documentation": {}
+    },
+    {
+        "label": "bin_dir",
+        "kind": 5,
+        "importPath": ".venv.bin.activate_this",
+        "description": ".venv.bin.activate_this",
+        "peekOfCode": "bin_dir = os.path.dirname(abs_file)\nbase = bin_dir[: -len(\"bin\") - 1]  # strip away the bin part from the __file__, plus the path separator\n# prepend bin to PATH (this file is inside the bin directory)\nos.environ[\"PATH\"] = os.pathsep.join([bin_dir, *os.environ.get(\"PATH\", \"\").split(os.pathsep)])\nos.environ[\"VIRTUAL_ENV\"] = base  # virtual env is right above bin directory\nos.environ[\"VIRTUAL_ENV_PROMPT\"] = \"\" or os.path.basename(base)  # noqa: SIM222\n# add the virtual environments libraries to the host python import mechanism\nprev_length = len(sys.path)\nfor lib in \"../lib/python3.14/site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))",
+        "detail": ".venv.bin.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "base",
+        "kind": 5,
+        "importPath": ".venv.bin.activate_this",
+        "description": ".venv.bin.activate_this",
+        "peekOfCode": "base = bin_dir[: -len(\"bin\") - 1]  # strip away the bin part from the __file__, plus the path separator\n# prepend bin to PATH (this file is inside the bin directory)\nos.environ[\"PATH\"] = os.pathsep.join([bin_dir, *os.environ.get(\"PATH\", \"\").split(os.pathsep)])\nos.environ[\"VIRTUAL_ENV\"] = base  # virtual env is right above bin directory\nos.environ[\"VIRTUAL_ENV_PROMPT\"] = \"\" or os.path.basename(base)  # noqa: SIM222\n# add the virtual environments libraries to the host python import mechanism\nprev_length = len(sys.path)\nfor lib in \"../lib/python3.14/site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))\n    site.addsitedir(path)",
+        "detail": ".venv.bin.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "os.environ[\"PATH\"]",
+        "kind": 5,
+        "importPath": ".venv.bin.activate_this",
+        "description": ".venv.bin.activate_this",
+        "peekOfCode": "os.environ[\"PATH\"] = os.pathsep.join([bin_dir, *os.environ.get(\"PATH\", \"\").split(os.pathsep)])\nos.environ[\"VIRTUAL_ENV\"] = base  # virtual env is right above bin directory\nos.environ[\"VIRTUAL_ENV_PROMPT\"] = \"\" or os.path.basename(base)  # noqa: SIM222\n# add the virtual environments libraries to the host python import mechanism\nprev_length = len(sys.path)\nfor lib in \"../lib/python3.14/site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))\n    site.addsitedir(path)\nsys.path[:] = sys.path[prev_length:] + sys.path[0:prev_length]\nsys.real_prefix = sys.prefix",
+        "detail": ".venv.bin.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "os.environ[\"VIRTUAL_ENV\"]",
+        "kind": 5,
+        "importPath": ".venv.bin.activate_this",
+        "description": ".venv.bin.activate_this",
+        "peekOfCode": "os.environ[\"VIRTUAL_ENV\"] = base  # virtual env is right above bin directory\nos.environ[\"VIRTUAL_ENV_PROMPT\"] = \"\" or os.path.basename(base)  # noqa: SIM222\n# add the virtual environments libraries to the host python import mechanism\nprev_length = len(sys.path)\nfor lib in \"../lib/python3.14/site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))\n    site.addsitedir(path)\nsys.path[:] = sys.path[prev_length:] + sys.path[0:prev_length]\nsys.real_prefix = sys.prefix\nsys.prefix = base",
+        "detail": ".venv.bin.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "os.environ[\"VIRTUAL_ENV_PROMPT\"]",
+        "kind": 5,
+        "importPath": ".venv.bin.activate_this",
+        "description": ".venv.bin.activate_this",
+        "peekOfCode": "os.environ[\"VIRTUAL_ENV_PROMPT\"] = \"\" or os.path.basename(base)  # noqa: SIM222\n# add the virtual environments libraries to the host python import mechanism\nprev_length = len(sys.path)\nfor lib in \"../lib/python3.14/site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))\n    site.addsitedir(path)\nsys.path[:] = sys.path[prev_length:] + sys.path[0:prev_length]\nsys.real_prefix = sys.prefix\nsys.prefix = base",
+        "detail": ".venv.bin.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "prev_length",
+        "kind": 5,
+        "importPath": ".venv.bin.activate_this",
+        "description": ".venv.bin.activate_this",
+        "peekOfCode": "prev_length = len(sys.path)\nfor lib in \"../lib/python3.14/site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))\n    site.addsitedir(path)\nsys.path[:] = sys.path[prev_length:] + sys.path[0:prev_length]\nsys.real_prefix = sys.prefix\nsys.prefix = base",
+        "detail": ".venv.bin.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "sys.path[:]",
+        "kind": 5,
+        "importPath": ".venv.bin.activate_this",
+        "description": ".venv.bin.activate_this",
+        "peekOfCode": "sys.path[:] = sys.path[prev_length:] + sys.path[0:prev_length]\nsys.real_prefix = sys.prefix\nsys.prefix = base",
+        "detail": ".venv.bin.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "sys.real_prefix",
+        "kind": 5,
+        "importPath": ".venv.bin.activate_this",
+        "description": ".venv.bin.activate_this",
+        "peekOfCode": "sys.real_prefix = sys.prefix\nsys.prefix = base",
+        "detail": ".venv.bin.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "sys.prefix",
+        "kind": 5,
+        "importPath": ".venv.bin.activate_this",
+        "description": ".venv.bin.activate_this",
+        "peekOfCode": "sys.prefix = base",
+        "detail": ".venv.bin.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "PlayerID",
+        "kind": 6,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "class PlayerID(Enum):\n    PLAYER_A = 1\n    PLAYER_B = 2\nclass Player:\n    def __init__(self, x, y, player_id):\n        self.x = x\n        self.y = y\n        self.player_id = player_id\n        self.vx = 0\n        self.vy = 0",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "Player",
+        "kind": 6,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "class Player:\n    def __init__(self, x, y, player_id):\n        self.x = x\n        self.y = y\n        self.player_id = player_id\n        self.vx = 0\n        self.vy = 0\n        self.size = PLAYER_SIZE\n        self.health = 100\n        self.max_health = 100",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "Bullet",
+        "kind": 6,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "class Bullet:\n    def __init__(self, x, y, dx, dy, shooter_id):\n        self.x = x\n        self.y = y\n        self.dx = dx\n        self.dy = dy\n        self.shooter_id = shooter_id\n        self.size = BULLET_SIZE\n        self.speed = BULLET_SPEED\n        self.alive = True",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "Game",
+        "kind": 6,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "class Game:\n    def __init__(self):\n        self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))\n        pygame.display.set_caption(\"1v1 Mini Game - WASD+Space vs Arrows+Mouse Click\")\n        self.clock = pygame.time.Clock()\n        self.running = True\n        self.font_large = pygame.font.Font(None, 48)\n        self.font_small = pygame.font.Font(None, 24)\n        # Initialize players\n        self.player_a = Player(150, SCREEN_HEIGHT // 2, PlayerID.PLAYER_A)",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "SCREEN_WIDTH",
+        "kind": 5,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "SCREEN_WIDTH = 1200\nSCREEN_HEIGHT = 700\nFPS = 60\nPLAYER_SIZE = 30\nBULLET_SIZE = 5\nBULLET_SPEED = 7\nPLAYER_SPEED = 5\nBULLET_COOLDOWN = 20\n# Colors\nBLACK = (0, 0, 0)",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "SCREEN_HEIGHT",
+        "kind": 5,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "SCREEN_HEIGHT = 700\nFPS = 60\nPLAYER_SIZE = 30\nBULLET_SIZE = 5\nBULLET_SPEED = 7\nPLAYER_SPEED = 5\nBULLET_COOLDOWN = 20\n# Colors\nBLACK = (0, 0, 0)\nWHITE = (255, 255, 255)",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "FPS",
+        "kind": 5,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "FPS = 60\nPLAYER_SIZE = 30\nBULLET_SIZE = 5\nBULLET_SPEED = 7\nPLAYER_SPEED = 5\nBULLET_COOLDOWN = 20\n# Colors\nBLACK = (0, 0, 0)\nWHITE = (255, 255, 255)\nRED = (255, 0, 0)",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "PLAYER_SIZE",
+        "kind": 5,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "PLAYER_SIZE = 30\nBULLET_SIZE = 5\nBULLET_SPEED = 7\nPLAYER_SPEED = 5\nBULLET_COOLDOWN = 20\n# Colors\nBLACK = (0, 0, 0)\nWHITE = (255, 255, 255)\nRED = (255, 0, 0)\nBLUE = (0, 0, 255)",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "BULLET_SIZE",
+        "kind": 5,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "BULLET_SIZE = 5\nBULLET_SPEED = 7\nPLAYER_SPEED = 5\nBULLET_COOLDOWN = 20\n# Colors\nBLACK = (0, 0, 0)\nWHITE = (255, 255, 255)\nRED = (255, 0, 0)\nBLUE = (0, 0, 255)\nGREEN = (0, 255, 0)",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "BULLET_SPEED",
+        "kind": 5,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "BULLET_SPEED = 7\nPLAYER_SPEED = 5\nBULLET_COOLDOWN = 20\n# Colors\nBLACK = (0, 0, 0)\nWHITE = (255, 255, 255)\nRED = (255, 0, 0)\nBLUE = (0, 0, 255)\nGREEN = (0, 255, 0)\nYELLOW = (255, 255, 0)",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "PLAYER_SPEED",
+        "kind": 5,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "PLAYER_SPEED = 5\nBULLET_COOLDOWN = 20\n# Colors\nBLACK = (0, 0, 0)\nWHITE = (255, 255, 255)\nRED = (255, 0, 0)\nBLUE = (0, 0, 255)\nGREEN = (0, 255, 0)\nYELLOW = (255, 255, 0)\nclass PlayerID(Enum):",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "BULLET_COOLDOWN",
+        "kind": 5,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "BULLET_COOLDOWN = 20\n# Colors\nBLACK = (0, 0, 0)\nWHITE = (255, 255, 255)\nRED = (255, 0, 0)\nBLUE = (0, 0, 255)\nGREEN = (0, 255, 0)\nYELLOW = (255, 255, 0)\nclass PlayerID(Enum):\n    PLAYER_A = 1",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "BLACK",
+        "kind": 5,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "BLACK = (0, 0, 0)\nWHITE = (255, 255, 255)\nRED = (255, 0, 0)\nBLUE = (0, 0, 255)\nGREEN = (0, 255, 0)\nYELLOW = (255, 255, 0)\nclass PlayerID(Enum):\n    PLAYER_A = 1\n    PLAYER_B = 2\nclass Player:",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "WHITE",
+        "kind": 5,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "WHITE = (255, 255, 255)\nRED = (255, 0, 0)\nBLUE = (0, 0, 255)\nGREEN = (0, 255, 0)\nYELLOW = (255, 255, 0)\nclass PlayerID(Enum):\n    PLAYER_A = 1\n    PLAYER_B = 2\nclass Player:\n    def __init__(self, x, y, player_id):",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "RED",
+        "kind": 5,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "RED = (255, 0, 0)\nBLUE = (0, 0, 255)\nGREEN = (0, 255, 0)\nYELLOW = (255, 255, 0)\nclass PlayerID(Enum):\n    PLAYER_A = 1\n    PLAYER_B = 2\nclass Player:\n    def __init__(self, x, y, player_id):\n        self.x = x",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "BLUE",
+        "kind": 5,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "BLUE = (0, 0, 255)\nGREEN = (0, 255, 0)\nYELLOW = (255, 255, 0)\nclass PlayerID(Enum):\n    PLAYER_A = 1\n    PLAYER_B = 2\nclass Player:\n    def __init__(self, x, y, player_id):\n        self.x = x\n        self.y = y",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "GREEN",
+        "kind": 5,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "GREEN = (0, 255, 0)\nYELLOW = (255, 255, 0)\nclass PlayerID(Enum):\n    PLAYER_A = 1\n    PLAYER_B = 2\nclass Player:\n    def __init__(self, x, y, player_id):\n        self.x = x\n        self.y = y\n        self.player_id = player_id",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "YELLOW",
+        "kind": 5,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "YELLOW = (255, 255, 0)\nclass PlayerID(Enum):\n    PLAYER_A = 1\n    PLAYER_B = 2\nclass Player:\n    def __init__(self, x, y, player_id):\n        self.x = x\n        self.y = y\n        self.player_id = player_id\n        self.vx = 0",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "Player",
+        "kind": 6,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "class Player:\n    def __init__(self, x, y, name, color):\n        self.turtle = turtle.Turtle()\n        self.turtle.shape(\"circle\")\n        self.turtle.color(color)\n        self.turtle.penup()\n        self.turtle.setposition(x, y)\n        self.turtle.shapesize(PLAYER_SIZE / 10)\n        self.name = name\n        self.color = color",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "Bullet",
+        "kind": 6,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "class Bullet:\n    def __init__(self, x, y, dx, dy, shooter_name, color):\n        self.turtle = turtle.Turtle()\n        self.turtle.shape(\"circle\")\n        self.turtle.color(color)\n        self.turtle.penup()\n        self.turtle.setposition(x, y)\n        self.turtle.shapesize(BULLET_SIZE / 10)\n        self.dx = dx\n        self.dy = dy",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "draw_menu",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def draw_menu():\n    menu_turtle.clear()\n    menu_turtle.setposition(0, 100)\n    menu_turtle.color(\"yellow\")\n    menu_turtle.write(\"MINI GAME 1v1\", align=\"center\", font=(\"Arial\", 36, \"bold\"))\n    menu_turtle.setposition(0, 20)\n    menu_turtle.color(\"white\")\n    menu_turtle.write(\"Click to Start\", align=\"center\", font=(\"Arial\", 24, \"normal\"))\n    menu_turtle.setposition(0, -50)\n    menu_turtle.color(\"cyan\")",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "draw_settings",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def draw_settings():\n    menu_turtle.clear()\n    menu_turtle.setposition(0, 100)\n    menu_turtle.color(\"yellow\")\n    menu_turtle.write(\"SETTINGS\", align=\"center\", font=(\"Arial\", 36, \"bold\"))\n    menu_turtle.setposition(0, 20)\n    menu_turtle.color(\"white\")\n    menu_turtle.write(\"1: Rename Player A\", align=\"center\", font=(\"Arial\", 20, \"normal\"))\n    menu_turtle.setposition(0, -40)\n    menu_turtle.write(\"2: Rename Player B\", align=\"center\", font=(\"Arial\", 20, \"normal\"))",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "draw_pause_menu",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def draw_pause_menu():\n    menu_turtle.setposition(0, 50)\n    menu_turtle.color(\"yellow\")\n    menu_turtle.write(\"PAUSED\", align=\"center\", font=(\"Arial\", 36, \"bold\"))\n    menu_turtle.setposition(0, -50)\n    menu_turtle.color(\"white\")\n    menu_turtle.write(\"Press P to Resume\", align=\"center\", font=(\"Arial\", 20, \"normal\"))\n    menu_turtle.setposition(0, -120)\n    menu_turtle.write(\"Press M for Menu\", align=\"center\", font=(\"Arial\", 20, \"normal\"))\n    menu_turtle.setposition(0, -190)",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "draw_in_game_hud",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def draw_in_game_hud():\n    score_display.clear()\n    score_display.setposition(-590, 320)\n    score_display.color(\"white\")\n    score_display.write(f\"{player_a_name} (A) vs {player_b_name} (B) | Press P: Pause | Press S: Settings\", \n                       font=(\"Arial\", 12, \"normal\"))\n    score_display.setposition(-590, -320)\n    score_display.color(\"red\")\n    score_display.write(f\"{player_a_name} HP: {max(0, int(player_a.health))}\", font=(\"Arial\", 14, \"normal\"))\n    score_display.setposition(400, -320)",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "start_game",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def start_game():\n    global show_menu, game_paused, game_over, winner, player_a, player_b, bullets\n    show_menu = False\n    game_paused = False\n    game_over = False\n    winner = None\n    menu_turtle.clear()\n    player_a = Player(-250, 0, player_a_name, \"red\")\n    player_b = Player(250, 0, player_b_name, \"blue\")\n    bullets = []",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "pause_game",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def pause_game():\n    global game_paused\n    game_paused = not game_paused\ndef go_to_settings():\n    global show_settings\n    show_settings = True\n    menu_turtle.clear()\ndef back_to_menu():\n    global show_menu, show_settings, game_paused\n    show_menu = True",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "go_to_settings",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def go_to_settings():\n    global show_settings\n    show_settings = True\n    menu_turtle.clear()\ndef back_to_menu():\n    global show_menu, show_settings, game_paused\n    show_menu = True\n    show_settings = False\n    game_paused = False\n    menu_turtle.clear()",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "back_to_menu",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def back_to_menu():\n    global show_menu, show_settings, game_paused\n    show_menu = True\n    show_settings = False\n    game_paused = False\n    menu_turtle.clear()\n    draw_menu()\ndef start_rename_a():\n    global rename_mode, temp_name\n    rename_mode = \"A\"",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "start_rename_a",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def start_rename_a():\n    global rename_mode, temp_name\n    rename_mode = \"A\"\n    temp_name = \"\"\n    menu_turtle.clear()\n    menu_turtle.setposition(0, 0)\n    menu_turtle.color(\"yellow\")\n    menu_turtle.write(\"Type new name for Player A (press ENTER):\", align=\"center\", font=(\"Arial\", 16, \"normal\"))\ndef start_rename_b():\n    global rename_mode, temp_name",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "start_rename_b",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def start_rename_b():\n    global rename_mode, temp_name\n    rename_mode = \"B\"\n    temp_name = \"\"\n    menu_turtle.clear()\n    menu_turtle.setposition(0, 0)\n    menu_turtle.color(\"yellow\")\n    menu_turtle.write(\"Type new name for Player B (press ENTER):\", align=\"center\", font=(\"Arial\", 16, \"normal\"))\ndef on_key_type(key):\n    global temp_name, rename_mode, player_a_name, player_b_name",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "on_key_type",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def on_key_type(key):\n    global temp_name, rename_mode, player_a_name, player_b_name\n    if rename_mode:\n        if key == \"Return\":\n            if temp_name.strip():\n                if rename_mode == \"A\":\n                    player_a_name = temp_name\n                else:\n                    player_b_name = temp_name\n            rename_mode = None",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "on_click",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def on_click(x, y):\n    global show_menu\n    if show_menu:\n        start_game()\ndef on_right_click(x, y):\n    \"\"\"Handle right mouse button click for Player B shooting\"\"\"\n    if not show_menu and not game_paused and not game_over and not show_settings and not rename_mode:\n        shoot_b()\n# Bind right-click for Player B\ntry:",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "on_right_click",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def on_right_click(x, y):\n    \"\"\"Handle right mouse button click for Player B shooting\"\"\"\n    if not show_menu and not game_paused and not game_over and not show_settings and not rename_mode:\n        shoot_b()\n# Bind right-click for Player B\ntry:\n    screen.getcanvas().bind(\"<Button-3>\", lambda e: on_right_click(e.x, e.y))\nexcept:\n    pass  # Right-click binding not available on all platforms\ndef quit_game():",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "quit_game",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def quit_game():\n    global show_menu\n    if show_menu:\n        screen.bye()\n        exit()\n    else:\n        # Show menu if not already showing\n        show_menu_from_game()\ndef show_menu_from_game():\n    global show_menu, game_paused, show_settings",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "show_menu_from_game",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def show_menu_from_game():\n    global show_menu, game_paused, show_settings\n    if not show_menu:\n        show_menu = True\n        game_paused = False\n        show_settings = False\n        menu_turtle.clear()\n        draw_menu()\n# Bind keys\nscreen.listen()",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "move_a_up",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def move_a_up():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_a.vy = PLAYER_SPEED\ndef move_a_down():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_a.vy = -PLAYER_SPEED\ndef move_a_left():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_a.vx = -PLAYER_SPEED\ndef move_a_right():",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "move_a_down",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def move_a_down():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_a.vy = -PLAYER_SPEED\ndef move_a_left():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_a.vx = -PLAYER_SPEED\ndef move_a_right():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_a.vx = PLAYER_SPEED\ndef stop_a_vertical():",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "move_a_left",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def move_a_left():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_a.vx = -PLAYER_SPEED\ndef move_a_right():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_a.vx = PLAYER_SPEED\ndef stop_a_vertical():\n    player_a.vy = 0\ndef stop_a_horizontal():\n    player_a.vx = 0",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "move_a_right",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def move_a_right():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_a.vx = PLAYER_SPEED\ndef stop_a_vertical():\n    player_a.vy = 0\ndef stop_a_horizontal():\n    player_a.vx = 0\ndef move_b_up():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_b.vy = PLAYER_SPEED",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "stop_a_vertical",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def stop_a_vertical():\n    player_a.vy = 0\ndef stop_a_horizontal():\n    player_a.vx = 0\ndef move_b_up():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_b.vy = PLAYER_SPEED\ndef move_b_down():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_b.vy = -PLAYER_SPEED",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "stop_a_horizontal",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def stop_a_horizontal():\n    player_a.vx = 0\ndef move_b_up():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_b.vy = PLAYER_SPEED\ndef move_b_down():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_b.vy = -PLAYER_SPEED\ndef move_b_left():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "move_b_up",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def move_b_up():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_b.vy = PLAYER_SPEED\ndef move_b_down():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_b.vy = -PLAYER_SPEED\ndef move_b_left():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_b.vx = -PLAYER_SPEED\ndef move_b_right():",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "move_b_down",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def move_b_down():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_b.vy = -PLAYER_SPEED\ndef move_b_left():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_b.vx = -PLAYER_SPEED\ndef move_b_right():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_b.vx = PLAYER_SPEED\ndef stop_b_vertical():",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "move_b_left",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def move_b_left():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_b.vx = -PLAYER_SPEED\ndef move_b_right():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_b.vx = PLAYER_SPEED\ndef stop_b_vertical():\n    player_b.vy = 0\ndef stop_b_horizontal():\n    player_b.vx = 0",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "move_b_right",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def move_b_right():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        player_b.vx = PLAYER_SPEED\ndef stop_b_vertical():\n    player_b.vy = 0\ndef stop_b_horizontal():\n    player_b.vx = 0\ndef shoot_a():\n    global bullets, game_over, winner\n    if not show_menu and not game_paused and not game_over and not show_settings and not rename_mode and player_a.shoot_cooldown <= 0:",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "stop_b_vertical",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def stop_b_vertical():\n    player_b.vy = 0\ndef stop_b_horizontal():\n    player_b.vx = 0\ndef shoot_a():\n    global bullets, game_over, winner\n    if not show_menu and not game_paused and not game_over and not show_settings and not rename_mode and player_a.shoot_cooldown <= 0:\n        player_a.shoot_cooldown = 15\n        # Player A shoots RIGHT\n        bullet = Bullet(player_a.turtle.xcor(), player_a.turtle.ycor(), ",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "stop_b_horizontal",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def stop_b_horizontal():\n    player_b.vx = 0\ndef shoot_a():\n    global bullets, game_over, winner\n    if not show_menu and not game_paused and not game_over and not show_settings and not rename_mode and player_a.shoot_cooldown <= 0:\n        player_a.shoot_cooldown = 15\n        # Player A shoots RIGHT\n        bullet = Bullet(player_a.turtle.xcor(), player_a.turtle.ycor(), \n                       BULLET_SPEED, 0, \"A\", \"red\")\n        bullets.append(bullet)",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "shoot_a",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def shoot_a():\n    global bullets, game_over, winner\n    if not show_menu and not game_paused and not game_over and not show_settings and not rename_mode and player_a.shoot_cooldown <= 0:\n        player_a.shoot_cooldown = 15\n        # Player A shoots RIGHT\n        bullet = Bullet(player_a.turtle.xcor(), player_a.turtle.ycor(), \n                       BULLET_SPEED, 0, \"A\", \"red\")\n        bullets.append(bullet)\ndef shoot_b():\n    global bullets, game_over, winner",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "shoot_b",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def shoot_b():\n    global bullets, game_over, winner\n    if not show_menu and not game_paused and not game_over and not show_settings and not rename_mode and player_b.shoot_cooldown <= 0:\n        player_b.shoot_cooldown = 15\n        # Player B shoots LEFT\n        bullet = Bullet(player_b.turtle.xcor(), player_b.turtle.ycor(), \n                       -BULLET_SPEED, 0, \"B\", \"blue\")\n        bullets.append(bullet)\ndef handle_pause():\n    global game_paused",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "handle_pause",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def handle_pause():\n    global game_paused\n    if not show_menu and not show_settings and not rename_mode:\n        pause_game()\ndef handle_settings():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        go_to_settings()\n    elif show_settings:\n        back_to_menu()\ndef handle_menu_key(key):",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "handle_settings",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def handle_settings():\n    if not show_menu and not game_paused and not show_settings and not rename_mode:\n        go_to_settings()\n    elif show_settings:\n        back_to_menu()\ndef handle_menu_key(key):\n    if show_settings and key in [\"1\", \"2\", \"3\"] and not rename_mode:\n        if key == \"1\":\n            start_rename_a()\n        elif key == \"2\":",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "handle_menu_key",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def handle_menu_key(key):\n    if show_settings and key in [\"1\", \"2\", \"3\"] and not rename_mode:\n        if key == \"1\":\n            start_rename_a()\n        elif key == \"2\":\n            start_rename_b()\n        elif key == \"3\":\n            back_to_menu()\ndef handle_new_game():\n    if game_paused or game_over:",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "handle_new_game",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def handle_new_game():\n    if game_paused or game_over:\n        start_game()\ndef handle_menu_key_press():\n    pass\n# Player A controls\nscreen.onkeypress(move_a_up, \"w\")\nscreen.onkeypress(move_a_down, \"s\")\nscreen.onkeypress(move_a_left, \"a\")\nscreen.onkeypress(move_a_right, \"d\")",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "handle_menu_key_press",
+        "kind": 2,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "def handle_menu_key_press():\n    pass\n# Player A controls\nscreen.onkeypress(move_a_up, \"w\")\nscreen.onkeypress(move_a_down, \"s\")\nscreen.onkeypress(move_a_left, \"a\")\nscreen.onkeypress(move_a_right, \"d\")\nscreen.onkeyrelease(stop_a_vertical, \"w\")\nscreen.onkeyrelease(stop_a_vertical, \"s\")\nscreen.onkeyrelease(stop_a_horizontal, \"a\")",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "screen",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "screen = turtle.Screen()\nscreen.setup(width=1200, height=700)\nscreen.bgcolor(\"black\")\nscreen.title(\"1v1 Mini Game\")\n# Game constants\nPLAYER_SIZE = 20\nBULLET_SIZE = 5\nPLAYER_SPEED = 8\nBULLET_SPEED = 15\nPLAYER_HEALTH = 100",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "PLAYER_SIZE",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "PLAYER_SIZE = 20\nBULLET_SIZE = 5\nPLAYER_SPEED = 8\nBULLET_SPEED = 15\nPLAYER_HEALTH = 100\n# Game state variables\ngame_over = False\nwinner = None\ngame_paused = False\nshow_menu = True",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "BULLET_SIZE",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "BULLET_SIZE = 5\nPLAYER_SPEED = 8\nBULLET_SPEED = 15\nPLAYER_HEALTH = 100\n# Game state variables\ngame_over = False\nwinner = None\ngame_paused = False\nshow_menu = True\nshow_settings = False",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "PLAYER_SPEED",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "PLAYER_SPEED = 8\nBULLET_SPEED = 15\nPLAYER_HEALTH = 100\n# Game state variables\ngame_over = False\nwinner = None\ngame_paused = False\nshow_menu = True\nshow_settings = False\nplayer_a_name = \"Player A\"",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "BULLET_SPEED",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "BULLET_SPEED = 15\nPLAYER_HEALTH = 100\n# Game state variables\ngame_over = False\nwinner = None\ngame_paused = False\nshow_menu = True\nshow_settings = False\nplayer_a_name = \"Player A\"\nplayer_b_name = \"Player B\"",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "PLAYER_HEALTH",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "PLAYER_HEALTH = 100\n# Game state variables\ngame_over = False\nwinner = None\ngame_paused = False\nshow_menu = True\nshow_settings = False\nplayer_a_name = \"Player A\"\nplayer_b_name = \"Player B\"\nrename_mode = None",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "game_over",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "game_over = False\nwinner = None\ngame_paused = False\nshow_menu = True\nshow_settings = False\nplayer_a_name = \"Player A\"\nplayer_b_name = \"Player B\"\nrename_mode = None\ntemp_name = \"\"\n# Game state",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "winner",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "winner = None\ngame_paused = False\nshow_menu = True\nshow_settings = False\nplayer_a_name = \"Player A\"\nplayer_b_name = \"Player B\"\nrename_mode = None\ntemp_name = \"\"\n# Game state\nclass Player:",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "game_paused",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "game_paused = False\nshow_menu = True\nshow_settings = False\nplayer_a_name = \"Player A\"\nplayer_b_name = \"Player B\"\nrename_mode = None\ntemp_name = \"\"\n# Game state\nclass Player:\n    def __init__(self, x, y, name, color):",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "show_menu",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "show_menu = True\nshow_settings = False\nplayer_a_name = \"Player A\"\nplayer_b_name = \"Player B\"\nrename_mode = None\ntemp_name = \"\"\n# Game state\nclass Player:\n    def __init__(self, x, y, name, color):\n        self.turtle = turtle.Turtle()",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "show_settings",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "show_settings = False\nplayer_a_name = \"Player A\"\nplayer_b_name = \"Player B\"\nrename_mode = None\ntemp_name = \"\"\n# Game state\nclass Player:\n    def __init__(self, x, y, name, color):\n        self.turtle = turtle.Turtle()\n        self.turtle.shape(\"circle\")",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "player_a_name",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "player_a_name = \"Player A\"\nplayer_b_name = \"Player B\"\nrename_mode = None\ntemp_name = \"\"\n# Game state\nclass Player:\n    def __init__(self, x, y, name, color):\n        self.turtle = turtle.Turtle()\n        self.turtle.shape(\"circle\")\n        self.turtle.color(color)",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "player_b_name",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "player_b_name = \"Player B\"\nrename_mode = None\ntemp_name = \"\"\n# Game state\nclass Player:\n    def __init__(self, x, y, name, color):\n        self.turtle = turtle.Turtle()\n        self.turtle.shape(\"circle\")\n        self.turtle.color(color)\n        self.turtle.penup()",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "rename_mode",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "rename_mode = None\ntemp_name = \"\"\n# Game state\nclass Player:\n    def __init__(self, x, y, name, color):\n        self.turtle = turtle.Turtle()\n        self.turtle.shape(\"circle\")\n        self.turtle.color(color)\n        self.turtle.penup()\n        self.turtle.setposition(x, y)",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "temp_name",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "temp_name = \"\"\n# Game state\nclass Player:\n    def __init__(self, x, y, name, color):\n        self.turtle = turtle.Turtle()\n        self.turtle.shape(\"circle\")\n        self.turtle.color(color)\n        self.turtle.penup()\n        self.turtle.setposition(x, y)\n        self.turtle.shapesize(PLAYER_SIZE / 10)",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "player_a",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "player_a = Player(-250, 0, player_a_name, \"red\")\nplayer_b = Player(250, 0, player_b_name, \"blue\")\nbullets = []\n# Text displays\nscore_display = turtle.Turtle()\nscore_display.hideturtle()\nscore_display.penup()\nscore_display.speed(0)\nmenu_turtle = turtle.Turtle()\nmenu_turtle.hideturtle()",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "player_b",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "player_b = Player(250, 0, player_b_name, \"blue\")\nbullets = []\n# Text displays\nscore_display = turtle.Turtle()\nscore_display.hideturtle()\nscore_display.penup()\nscore_display.speed(0)\nmenu_turtle = turtle.Turtle()\nmenu_turtle.hideturtle()\nmenu_turtle.penup()",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "bullets",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "bullets = []\n# Text displays\nscore_display = turtle.Turtle()\nscore_display.hideturtle()\nscore_display.penup()\nscore_display.speed(0)\nmenu_turtle = turtle.Turtle()\nmenu_turtle.hideturtle()\nmenu_turtle.penup()\nmenu_turtle.speed(0)",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "score_display",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "score_display = turtle.Turtle()\nscore_display.hideturtle()\nscore_display.penup()\nscore_display.speed(0)\nmenu_turtle = turtle.Turtle()\nmenu_turtle.hideturtle()\nmenu_turtle.penup()\nmenu_turtle.speed(0)\ndef draw_menu():\n    menu_turtle.clear()",
+        "detail": "game_turtle",
+        "documentation": {}
+    },
+    {
+        "label": "menu_turtle",
+        "kind": 5,
+        "importPath": "game_turtle",
+        "description": "game_turtle",
+        "peekOfCode": "menu_turtle = turtle.Turtle()\nmenu_turtle.hideturtle()\nmenu_turtle.penup()\nmenu_turtle.speed(0)\ndef draw_menu():\n    menu_turtle.clear()\n    menu_turtle.setposition(0, 100)\n    menu_turtle.color(\"yellow\")\n    menu_turtle.write(\"MINI GAME 1v1\", align=\"center\", font=(\"Arial\", 36, \"bold\"))\n    menu_turtle.setposition(0, 20)",
+        "detail": "game_turtle",
+        "documentation": {}
+    }
+]
