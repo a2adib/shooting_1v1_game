@@ -47,8 +47,15 @@ class Player:
         new_y = self.turtle.ycor() + self.vy
         
         # Boundary check
-        if -580 < new_x < 580:
-            self.turtle.setx(new_x)
+        if self.name == player_a_name:
+            # Player A stays on left half
+            if -580 < new_x < -10:
+                self.turtle.setx(new_x)
+        else:
+            # Player B stays on right half
+            if 10 < new_x < 580:
+                self.turtle.setx(new_x)
+
         if -340 < new_y < 340:
             self.turtle.sety(new_y)
         
@@ -115,7 +122,7 @@ def draw_menu():
     menu_turtle.write("Player A (LEFT): WASD to Move | F to Shoot (Shoots RIGHT)", align="center", font=("Arial", 14, "normal"))
     
     menu_turtle.setposition(0, -100)
-    menu_turtle.write("Player B (RIGHT): ARROWS to Move | RIGHT MOUSE CLICK to Shoot (Shoots LEFT)", align="center", font=("Arial", 14, "normal"))
+    menu_turtle.write("Player B (RIGHT): ARROWS to Move | RETURN to Shoot (Shoots LEFT)", align="center", font=("Arial", 14, "normal"))
     
     menu_turtle.setposition(0, -160)
     menu_turtle.color("lime")
@@ -397,7 +404,7 @@ screen.onkeyrelease(stop_b_vertical, "Up")
 screen.onkeyrelease(stop_b_vertical, "Down")
 screen.onkeyrelease(stop_b_horizontal, "Left")
 screen.onkeyrelease(stop_b_horizontal, "Right")
-screen.onkeypress(shoot_b, "space")
+screen.onkeypress(shoot_b, "Return")
 
 # Menu/Game controls
 screen.onkeypress(handle_pause, "p")

@@ -47,10 +47,19 @@ class Player:
         self.y += self.vy
         
         # Boundary collision
-        if self.x - self.size // 2 < 0:
-            self.x = self.size // 2
-        if self.x + self.size // 2 > SCREEN_WIDTH:
-            self.x = SCREEN_WIDTH - self.size // 2
+        if self.player_id == PlayerID.PLAYER_A:
+            # Player A stays on the left half
+            if self.x - self.size // 2 < 0:
+                self.x = self.size // 2
+            if self.x + self.size // 2 > SCREEN_WIDTH // 2:
+                self.x = SCREEN_WIDTH // 2 - self.size // 2
+        else:
+            # Player B stays on the right half
+            if self.x - self.size // 2 < SCREEN_WIDTH // 2:
+                self.x = SCREEN_WIDTH // 2 + self.size // 2
+            if self.x + self.size // 2 > SCREEN_WIDTH:
+                self.x = SCREEN_WIDTH - self.size // 2
+
         if self.y - self.size // 2 < 0:
             self.y = self.size // 2
         if self.y + self.size // 2 > SCREEN_HEIGHT:
@@ -75,7 +84,7 @@ class Player:
         
         # Calculate direction
         if target_x is not None and target_y is not None:
-            # Shooting towards target (mouse position for Player B)
+            # Shooting towards target
             dx = target_x - self.x
             dy = target_y - self.y
             distance = math.sqrt(dx**2 + dy**2)
@@ -83,9 +92,13 @@ class Player:
                 dx /= distance
                 dy /= distance
         else:
-            # Shoot in player direction or upward (default for Player A spacebar)
-            dx = 0
-            dy = -1
+            # Default directions: A shoots RIGHT, B shoots LEFT
+            if self.player_id == PlayerID.PLAYER_A:
+                dx = 1
+                dy = 0
+            else:
+                dx = -1
+                dy = 0
         
         bullet = Bullet(self.x, self.y, dx, dy, self.player_id)
         return bullet
@@ -210,10 +223,9 @@ class Game:
         
         self.player_b.set_velocity(vx_b, vy_b)
         
-        # Player B shoot (Mouse click)
-        if mouse_buttons[0] and self.player_b.can_shoot():  # Left mouse button
-            mouse_x, mouse_y = pygame.mouse.get_pos()
-            bullet = self.player_b.shoot(mouse_x, mouse_y)
+        # Player B shoot (Return key)
+        if keys[pygame.K_RETURN] and self.player_b.can_shoot():
+            bullet = self.player_b.shoot()
             if bullet:
                 self.bullets.append(bullet)
         
