@@ -62,6 +62,24 @@
         "documentation": {}
     },
     {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "random",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "random",
+        "description": "random",
+        "detail": "random",
+        "documentation": {}
+    },
+    {
         "label": "Enum",
         "importPath": "enum",
         "description": "enum",
@@ -160,11 +178,47 @@
         "documentation": {}
     },
     {
+        "label": "GameState",
+        "kind": 6,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "class GameState(Enum):\n    MENU = 1\n    PLAYING = 2\n    PAUSED = 3\n    SETTINGS = 4\n    GAME_OVER = 5\nclass PowerUpType(Enum):\n    HEALTH = 1\n    SPEED = 2\n    TRIPLE_SHOT = 3",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "PowerUpType",
+        "kind": 6,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "class PowerUpType(Enum):\n    HEALTH = 1\n    SPEED = 2\n    TRIPLE_SHOT = 3\nclass PowerUp:\n    def __init__(self, x, y, type):\n        self.x, self.y, self.type = x, y, type\n        self.size = 20\n        self.alive = True\n        self.color = GREEN if type == PowerUpType.HEALTH else (YELLOW if type == PowerUpType.SPEED else (255, 0, 255))",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "PowerUp",
+        "kind": 6,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "class PowerUp:\n    def __init__(self, x, y, type):\n        self.x, self.y, self.type = x, y, type\n        self.size = 20\n        self.alive = True\n        self.color = GREEN if type == PowerUpType.HEALTH else (YELLOW if type == PowerUpType.SPEED else (255, 0, 255))\n        self.spawn_time = pygame.time.get_ticks()\n        self.duration = 10000\n    def update(self):\n        if pygame.time.get_ticks() - self.spawn_time > self.duration: self.alive = False",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "Obstacle",
+        "kind": 6,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "class Obstacle:\n    def __init__(self, x, y, w, h):\n        self.rect = pygame.Rect(x, y, w, h)\n        self.color = GRAY\n    def draw(self, screen): pygame.draw.rect(screen, self.color, self.rect)\nclass PlayerID(Enum):\n    PLAYER_A = 1\n    PLAYER_B = 2\nclass Player:\n    def __init__(self, x, y, player_id, name=None):",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
         "label": "PlayerID",
         "kind": 6,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "class PlayerID(Enum):\n    PLAYER_A = 1\n    PLAYER_B = 2\nclass Player:\n    def __init__(self, x, y, player_id):\n        self.x = x\n        self.y = y\n        self.player_id = player_id\n        self.vx = 0\n        self.vy = 0",
+        "peekOfCode": "class PlayerID(Enum):\n    PLAYER_A = 1\n    PLAYER_B = 2\nclass Player:\n    def __init__(self, x, y, player_id, name=None):\n        self.x, self.y, self.player_id = x, y, player_id\n        self.name = name if name else (\"Player A\" if player_id == PlayerID.PLAYER_A else \"Player B\")\n        self.vx = self.vy = 0\n        self.base_speed = self.speed = PLAYER_SPEED\n        self.size = PLAYER_SIZE",
         "detail": "game",
         "documentation": {}
     },
@@ -173,7 +227,7 @@
         "kind": 6,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "class Player:\n    def __init__(self, x, y, player_id):\n        self.x = x\n        self.y = y\n        self.player_id = player_id\n        self.vx = 0\n        self.vy = 0\n        self.size = PLAYER_SIZE\n        self.health = 100\n        self.max_health = 100",
+        "peekOfCode": "class Player:\n    def __init__(self, x, y, player_id, name=None):\n        self.x, self.y, self.player_id = x, y, player_id\n        self.name = name if name else (\"Player A\" if player_id == PlayerID.PLAYER_A else \"Player B\")\n        self.vx = self.vy = 0\n        self.base_speed = self.speed = PLAYER_SPEED\n        self.size = PLAYER_SIZE\n        self.health = self.max_health = CONFIG[\"player\"][\"max_health\"]\n        self.bullet_cooldown = 0\n        self.color = RED if player_id == PlayerID.PLAYER_A else BLUE",
         "detail": "game",
         "documentation": {}
     },
@@ -182,7 +236,7 @@
         "kind": 6,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "class Bullet:\n    def __init__(self, x, y, dx, dy, shooter_id):\n        self.x = x\n        self.y = y\n        self.dx = dx\n        self.dy = dy\n        self.shooter_id = shooter_id\n        self.size = BULLET_SIZE\n        self.speed = BULLET_SPEED\n        self.alive = True",
+        "peekOfCode": "class Bullet:\n    def __init__(self, x, y, dx, dy, shooter_id):\n        self.x, self.y = x, y\n        mag = math.sqrt(dx**2 + dy**2)\n        self.dx, self.dy = dx/mag, dy/mag\n        self.shooter_id = shooter_id\n        self.size, self.speed = BULLET_SIZE, BULLET_SPEED\n        self.alive, self.color, self.trail = True, (RED if shooter_id == PlayerID.PLAYER_A else BLUE), []\n    def update(self, obstacles):\n        self.trail.append((self.x, self.y))",
         "detail": "game",
         "documentation": {}
     },
@@ -191,7 +245,25 @@
         "kind": 6,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "class Game:\n    def __init__(self):\n        self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))\n        pygame.display.set_caption(\"1v1 Mini Game - WASD+Space vs Arrows+Mouse Click\")\n        self.clock = pygame.time.Clock()\n        self.running = True\n        self.font_large = pygame.font.Font(None, 48)\n        self.font_small = pygame.font.Font(None, 24)\n        # Initialize players\n        self.player_a = Player(150, SCREEN_HEIGHT // 2, PlayerID.PLAYER_A)",
+        "peekOfCode": "class Game:\n    def __init__(self):\n        pygame.init()\n        self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))\n        pygame.display.set_caption(\"Ultimate 1v1 Arena\")\n        self.clock = pygame.time.Clock()\n        self.font_title = pygame.font.Font(None, 72); self.font_large = pygame.font.Font(None, 48); self.font_small = pygame.font.Font(None, 28)\n        self.state = GameState.MENU; self.player_a_name, self.player_b_name = \"Player A\", \"Player B\"\n        self.is_ai_mode = False; self.reset_game(); self.running = True\n    def reset_game(self):",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "load_config",
+        "kind": 2,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "def load_config():\n    config_path = \"config.json\"\n    if os.path.exists(config_path):\n        with open(config_path, \"r\") as f:\n            return json.load(f)\n    return {\n        \"screen\": {\"width\": 1200, \"height\": 700, \"fps\": 60},\n        \"player\": {\"size\": 30, \"speed\": 5, \"max_health\": 100, \"bullet_cooldown\": 20},\n        \"bullet\": {\"size\": 5, \"speed\": 7, \"damage\": 10},\n        \"colors\": {",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "CONFIG",
+        "kind": 5,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "CONFIG = load_config()\n# Constants from Config\nSCREEN_WIDTH = CONFIG[\"screen\"][\"width\"]\nSCREEN_HEIGHT = CONFIG[\"screen\"][\"height\"]\nFPS = CONFIG[\"screen\"][\"fps\"]\nPLAYER_SIZE = CONFIG[\"player\"][\"size\"]\nBULLET_SIZE = CONFIG[\"bullet\"][\"size\"]\nBULLET_SPEED = CONFIG[\"bullet\"][\"speed\"]\nPLAYER_SPEED = CONFIG[\"player\"][\"speed\"]\nBULLET_COOLDOWN = CONFIG[\"player\"][\"bullet_cooldown\"]",
         "detail": "game",
         "documentation": {}
     },
@@ -200,7 +272,7 @@
         "kind": 5,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "SCREEN_WIDTH = 1200\nSCREEN_HEIGHT = 700\nFPS = 60\nPLAYER_SIZE = 30\nBULLET_SIZE = 5\nBULLET_SPEED = 7\nPLAYER_SPEED = 5\nBULLET_COOLDOWN = 20\n# Colors\nBLACK = (0, 0, 0)",
+        "peekOfCode": "SCREEN_WIDTH = CONFIG[\"screen\"][\"width\"]\nSCREEN_HEIGHT = CONFIG[\"screen\"][\"height\"]\nFPS = CONFIG[\"screen\"][\"fps\"]\nPLAYER_SIZE = CONFIG[\"player\"][\"size\"]\nBULLET_SIZE = CONFIG[\"bullet\"][\"size\"]\nBULLET_SPEED = CONFIG[\"bullet\"][\"speed\"]\nPLAYER_SPEED = CONFIG[\"player\"][\"speed\"]\nBULLET_COOLDOWN = CONFIG[\"player\"][\"bullet_cooldown\"]\n# Colors from Config\nBLACK = tuple(CONFIG[\"colors\"][\"black\"])",
         "detail": "game",
         "documentation": {}
     },
@@ -209,7 +281,7 @@
         "kind": 5,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "SCREEN_HEIGHT = 700\nFPS = 60\nPLAYER_SIZE = 30\nBULLET_SIZE = 5\nBULLET_SPEED = 7\nPLAYER_SPEED = 5\nBULLET_COOLDOWN = 20\n# Colors\nBLACK = (0, 0, 0)\nWHITE = (255, 255, 255)",
+        "peekOfCode": "SCREEN_HEIGHT = CONFIG[\"screen\"][\"height\"]\nFPS = CONFIG[\"screen\"][\"fps\"]\nPLAYER_SIZE = CONFIG[\"player\"][\"size\"]\nBULLET_SIZE = CONFIG[\"bullet\"][\"size\"]\nBULLET_SPEED = CONFIG[\"bullet\"][\"speed\"]\nPLAYER_SPEED = CONFIG[\"player\"][\"speed\"]\nBULLET_COOLDOWN = CONFIG[\"player\"][\"bullet_cooldown\"]\n# Colors from Config\nBLACK = tuple(CONFIG[\"colors\"][\"black\"])\nWHITE = tuple(CONFIG[\"colors\"][\"white\"])",
         "detail": "game",
         "documentation": {}
     },
@@ -218,7 +290,7 @@
         "kind": 5,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "FPS = 60\nPLAYER_SIZE = 30\nBULLET_SIZE = 5\nBULLET_SPEED = 7\nPLAYER_SPEED = 5\nBULLET_COOLDOWN = 20\n# Colors\nBLACK = (0, 0, 0)\nWHITE = (255, 255, 255)\nRED = (255, 0, 0)",
+        "peekOfCode": "FPS = CONFIG[\"screen\"][\"fps\"]\nPLAYER_SIZE = CONFIG[\"player\"][\"size\"]\nBULLET_SIZE = CONFIG[\"bullet\"][\"size\"]\nBULLET_SPEED = CONFIG[\"bullet\"][\"speed\"]\nPLAYER_SPEED = CONFIG[\"player\"][\"speed\"]\nBULLET_COOLDOWN = CONFIG[\"player\"][\"bullet_cooldown\"]\n# Colors from Config\nBLACK = tuple(CONFIG[\"colors\"][\"black\"])\nWHITE = tuple(CONFIG[\"colors\"][\"white\"])\nRED = tuple(CONFIG[\"colors\"][\"red\"])",
         "detail": "game",
         "documentation": {}
     },
@@ -227,7 +299,7 @@
         "kind": 5,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "PLAYER_SIZE = 30\nBULLET_SIZE = 5\nBULLET_SPEED = 7\nPLAYER_SPEED = 5\nBULLET_COOLDOWN = 20\n# Colors\nBLACK = (0, 0, 0)\nWHITE = (255, 255, 255)\nRED = (255, 0, 0)\nBLUE = (0, 0, 255)",
+        "peekOfCode": "PLAYER_SIZE = CONFIG[\"player\"][\"size\"]\nBULLET_SIZE = CONFIG[\"bullet\"][\"size\"]\nBULLET_SPEED = CONFIG[\"bullet\"][\"speed\"]\nPLAYER_SPEED = CONFIG[\"player\"][\"speed\"]\nBULLET_COOLDOWN = CONFIG[\"player\"][\"bullet_cooldown\"]\n# Colors from Config\nBLACK = tuple(CONFIG[\"colors\"][\"black\"])\nWHITE = tuple(CONFIG[\"colors\"][\"white\"])\nRED = tuple(CONFIG[\"colors\"][\"red\"])\nBLUE = tuple(CONFIG[\"colors\"][\"blue\"])",
         "detail": "game",
         "documentation": {}
     },
@@ -236,7 +308,7 @@
         "kind": 5,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "BULLET_SIZE = 5\nBULLET_SPEED = 7\nPLAYER_SPEED = 5\nBULLET_COOLDOWN = 20\n# Colors\nBLACK = (0, 0, 0)\nWHITE = (255, 255, 255)\nRED = (255, 0, 0)\nBLUE = (0, 0, 255)\nGREEN = (0, 255, 0)",
+        "peekOfCode": "BULLET_SIZE = CONFIG[\"bullet\"][\"size\"]\nBULLET_SPEED = CONFIG[\"bullet\"][\"speed\"]\nPLAYER_SPEED = CONFIG[\"player\"][\"speed\"]\nBULLET_COOLDOWN = CONFIG[\"player\"][\"bullet_cooldown\"]\n# Colors from Config\nBLACK = tuple(CONFIG[\"colors\"][\"black\"])\nWHITE = tuple(CONFIG[\"colors\"][\"white\"])\nRED = tuple(CONFIG[\"colors\"][\"red\"])\nBLUE = tuple(CONFIG[\"colors\"][\"blue\"])\nGREEN = tuple(CONFIG[\"colors\"][\"green\"])",
         "detail": "game",
         "documentation": {}
     },
@@ -245,7 +317,7 @@
         "kind": 5,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "BULLET_SPEED = 7\nPLAYER_SPEED = 5\nBULLET_COOLDOWN = 20\n# Colors\nBLACK = (0, 0, 0)\nWHITE = (255, 255, 255)\nRED = (255, 0, 0)\nBLUE = (0, 0, 255)\nGREEN = (0, 255, 0)\nYELLOW = (255, 255, 0)",
+        "peekOfCode": "BULLET_SPEED = CONFIG[\"bullet\"][\"speed\"]\nPLAYER_SPEED = CONFIG[\"player\"][\"speed\"]\nBULLET_COOLDOWN = CONFIG[\"player\"][\"bullet_cooldown\"]\n# Colors from Config\nBLACK = tuple(CONFIG[\"colors\"][\"black\"])\nWHITE = tuple(CONFIG[\"colors\"][\"white\"])\nRED = tuple(CONFIG[\"colors\"][\"red\"])\nBLUE = tuple(CONFIG[\"colors\"][\"blue\"])\nGREEN = tuple(CONFIG[\"colors\"][\"green\"])\nYELLOW = tuple(CONFIG[\"colors\"][\"yellow\"])",
         "detail": "game",
         "documentation": {}
     },
@@ -254,7 +326,7 @@
         "kind": 5,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "PLAYER_SPEED = 5\nBULLET_COOLDOWN = 20\n# Colors\nBLACK = (0, 0, 0)\nWHITE = (255, 255, 255)\nRED = (255, 0, 0)\nBLUE = (0, 0, 255)\nGREEN = (0, 255, 0)\nYELLOW = (255, 255, 0)\nclass PlayerID(Enum):",
+        "peekOfCode": "PLAYER_SPEED = CONFIG[\"player\"][\"speed\"]\nBULLET_COOLDOWN = CONFIG[\"player\"][\"bullet_cooldown\"]\n# Colors from Config\nBLACK = tuple(CONFIG[\"colors\"][\"black\"])\nWHITE = tuple(CONFIG[\"colors\"][\"white\"])\nRED = tuple(CONFIG[\"colors\"][\"red\"])\nBLUE = tuple(CONFIG[\"colors\"][\"blue\"])\nGREEN = tuple(CONFIG[\"colors\"][\"green\"])\nYELLOW = tuple(CONFIG[\"colors\"][\"yellow\"])\nGRAY = tuple(CONFIG[\"colors\"][\"gray\"])",
         "detail": "game",
         "documentation": {}
     },
@@ -263,7 +335,7 @@
         "kind": 5,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "BULLET_COOLDOWN = 20\n# Colors\nBLACK = (0, 0, 0)\nWHITE = (255, 255, 255)\nRED = (255, 0, 0)\nBLUE = (0, 0, 255)\nGREEN = (0, 255, 0)\nYELLOW = (255, 255, 0)\nclass PlayerID(Enum):\n    PLAYER_A = 1",
+        "peekOfCode": "BULLET_COOLDOWN = CONFIG[\"player\"][\"bullet_cooldown\"]\n# Colors from Config\nBLACK = tuple(CONFIG[\"colors\"][\"black\"])\nWHITE = tuple(CONFIG[\"colors\"][\"white\"])\nRED = tuple(CONFIG[\"colors\"][\"red\"])\nBLUE = tuple(CONFIG[\"colors\"][\"blue\"])\nGREEN = tuple(CONFIG[\"colors\"][\"green\"])\nYELLOW = tuple(CONFIG[\"colors\"][\"yellow\"])\nGRAY = tuple(CONFIG[\"colors\"][\"gray\"])\nclass GameState(Enum):",
         "detail": "game",
         "documentation": {}
     },
@@ -272,7 +344,7 @@
         "kind": 5,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "BLACK = (0, 0, 0)\nWHITE = (255, 255, 255)\nRED = (255, 0, 0)\nBLUE = (0, 0, 255)\nGREEN = (0, 255, 0)\nYELLOW = (255, 255, 0)\nclass PlayerID(Enum):\n    PLAYER_A = 1\n    PLAYER_B = 2\nclass Player:",
+        "peekOfCode": "BLACK = tuple(CONFIG[\"colors\"][\"black\"])\nWHITE = tuple(CONFIG[\"colors\"][\"white\"])\nRED = tuple(CONFIG[\"colors\"][\"red\"])\nBLUE = tuple(CONFIG[\"colors\"][\"blue\"])\nGREEN = tuple(CONFIG[\"colors\"][\"green\"])\nYELLOW = tuple(CONFIG[\"colors\"][\"yellow\"])\nGRAY = tuple(CONFIG[\"colors\"][\"gray\"])\nclass GameState(Enum):\n    MENU = 1\n    PLAYING = 2",
         "detail": "game",
         "documentation": {}
     },
@@ -281,7 +353,7 @@
         "kind": 5,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "WHITE = (255, 255, 255)\nRED = (255, 0, 0)\nBLUE = (0, 0, 255)\nGREEN = (0, 255, 0)\nYELLOW = (255, 255, 0)\nclass PlayerID(Enum):\n    PLAYER_A = 1\n    PLAYER_B = 2\nclass Player:\n    def __init__(self, x, y, player_id):",
+        "peekOfCode": "WHITE = tuple(CONFIG[\"colors\"][\"white\"])\nRED = tuple(CONFIG[\"colors\"][\"red\"])\nBLUE = tuple(CONFIG[\"colors\"][\"blue\"])\nGREEN = tuple(CONFIG[\"colors\"][\"green\"])\nYELLOW = tuple(CONFIG[\"colors\"][\"yellow\"])\nGRAY = tuple(CONFIG[\"colors\"][\"gray\"])\nclass GameState(Enum):\n    MENU = 1\n    PLAYING = 2\n    PAUSED = 3",
         "detail": "game",
         "documentation": {}
     },
@@ -290,7 +362,7 @@
         "kind": 5,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "RED = (255, 0, 0)\nBLUE = (0, 0, 255)\nGREEN = (0, 255, 0)\nYELLOW = (255, 255, 0)\nclass PlayerID(Enum):\n    PLAYER_A = 1\n    PLAYER_B = 2\nclass Player:\n    def __init__(self, x, y, player_id):\n        self.x = x",
+        "peekOfCode": "RED = tuple(CONFIG[\"colors\"][\"red\"])\nBLUE = tuple(CONFIG[\"colors\"][\"blue\"])\nGREEN = tuple(CONFIG[\"colors\"][\"green\"])\nYELLOW = tuple(CONFIG[\"colors\"][\"yellow\"])\nGRAY = tuple(CONFIG[\"colors\"][\"gray\"])\nclass GameState(Enum):\n    MENU = 1\n    PLAYING = 2\n    PAUSED = 3\n    SETTINGS = 4",
         "detail": "game",
         "documentation": {}
     },
@@ -299,7 +371,7 @@
         "kind": 5,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "BLUE = (0, 0, 255)\nGREEN = (0, 255, 0)\nYELLOW = (255, 255, 0)\nclass PlayerID(Enum):\n    PLAYER_A = 1\n    PLAYER_B = 2\nclass Player:\n    def __init__(self, x, y, player_id):\n        self.x = x\n        self.y = y",
+        "peekOfCode": "BLUE = tuple(CONFIG[\"colors\"][\"blue\"])\nGREEN = tuple(CONFIG[\"colors\"][\"green\"])\nYELLOW = tuple(CONFIG[\"colors\"][\"yellow\"])\nGRAY = tuple(CONFIG[\"colors\"][\"gray\"])\nclass GameState(Enum):\n    MENU = 1\n    PLAYING = 2\n    PAUSED = 3\n    SETTINGS = 4\n    GAME_OVER = 5",
         "detail": "game",
         "documentation": {}
     },
@@ -308,7 +380,7 @@
         "kind": 5,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "GREEN = (0, 255, 0)\nYELLOW = (255, 255, 0)\nclass PlayerID(Enum):\n    PLAYER_A = 1\n    PLAYER_B = 2\nclass Player:\n    def __init__(self, x, y, player_id):\n        self.x = x\n        self.y = y\n        self.player_id = player_id",
+        "peekOfCode": "GREEN = tuple(CONFIG[\"colors\"][\"green\"])\nYELLOW = tuple(CONFIG[\"colors\"][\"yellow\"])\nGRAY = tuple(CONFIG[\"colors\"][\"gray\"])\nclass GameState(Enum):\n    MENU = 1\n    PLAYING = 2\n    PAUSED = 3\n    SETTINGS = 4\n    GAME_OVER = 5\nclass PowerUpType(Enum):",
         "detail": "game",
         "documentation": {}
     },
@@ -317,7 +389,16 @@
         "kind": 5,
         "importPath": "game",
         "description": "game",
-        "peekOfCode": "YELLOW = (255, 255, 0)\nclass PlayerID(Enum):\n    PLAYER_A = 1\n    PLAYER_B = 2\nclass Player:\n    def __init__(self, x, y, player_id):\n        self.x = x\n        self.y = y\n        self.player_id = player_id\n        self.vx = 0",
+        "peekOfCode": "YELLOW = tuple(CONFIG[\"colors\"][\"yellow\"])\nGRAY = tuple(CONFIG[\"colors\"][\"gray\"])\nclass GameState(Enum):\n    MENU = 1\n    PLAYING = 2\n    PAUSED = 3\n    SETTINGS = 4\n    GAME_OVER = 5\nclass PowerUpType(Enum):\n    HEALTH = 1",
+        "detail": "game",
+        "documentation": {}
+    },
+    {
+        "label": "GRAY",
+        "kind": 5,
+        "importPath": "game",
+        "description": "game",
+        "peekOfCode": "GRAY = tuple(CONFIG[\"colors\"][\"gray\"])\nclass GameState(Enum):\n    MENU = 1\n    PLAYING = 2\n    PAUSED = 3\n    SETTINGS = 4\n    GAME_OVER = 5\nclass PowerUpType(Enum):\n    HEALTH = 1\n    SPEED = 2",
         "detail": "game",
         "documentation": {}
     },

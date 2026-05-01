@@ -1,0 +1,27 @@
+{
+    "screen": {
+        "width": 1200,
+        "height": 700,
+        "fps": 60
+    },
+    "player": {
+        "size": 30,
+        "speed": 5,
+        "max_health": 100,
+        "bullet_cooldown": 20
+    },
+    "bullet": {
+        "size": 5,
+        "speed": 7,
+        "damage": 10
+    },
+    "colors": {
+        "black": [0, 0, 0],
+        "white": [255, 255, 255],
+        "red": [255, 0, 0],
+        "blue": [0, 0, 255],
+        "green": [0, 255, 0],
+        "yellow": [255, 255, 0],
+        "gray": [50, 50, 50]
+    }
+}
